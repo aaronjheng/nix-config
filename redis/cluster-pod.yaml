@@ -8,7 +8,7 @@ spec:
   hostNetwork: true
   containers:
     - name: redis-0
-      image: docker.io/library/redis:8.10.0
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --port
@@ -21,13 +21,15 @@ spec:
         - "5000"
         - --appendonly
         - "yes"
+        - --cluster-bus-port-protected-mode
+        - "no"
       ports:
         - containerPort: 16379
       volumeMounts:
         - mountPath: /data
           name: redis-cluster-data-0
     - name: redis-1
-      image: docker.io/library/redis:8.10.0
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --port
@@ -40,13 +42,15 @@ spec:
         - "5000"
         - --appendonly
         - "yes"
+        - --cluster-bus-port-protected-mode
+        - "no"
       ports:
         - containerPort: 16380
       volumeMounts:
         - mountPath: /data
           name: redis-cluster-data-1
     - name: redis-2
-      image: docker.io/library/redis:8.10.0
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --port
@@ -59,13 +63,15 @@ spec:
         - "5000"
         - --appendonly
         - "yes"
+        - --cluster-bus-port-protected-mode
+        - "no"
       ports:
         - containerPort: 16381
       volumeMounts:
         - mountPath: /data
           name: redis-cluster-data-2
     - name: redis-3
-      image: docker.io/library/redis:8.10.2
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --port
@@ -78,13 +84,15 @@ spec:
         - "5000"
         - --appendonly
         - "yes"
+        - --cluster-bus-port-protected-mode
+        - "no"
       ports:
         - containerPort: 16382
       volumeMounts:
         - mountPath: /data
           name: redis-cluster-data-3
     - name: redis-4
-      image: docker.io/library/redis:8.10.2
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --port
@@ -97,13 +105,15 @@ spec:
         - "5000"
         - --appendonly
         - "yes"
+        - --cluster-bus-port-protected-mode
+        - "no"
       ports:
         - containerPort: 16383
       volumeMounts:
         - mountPath: /data
           name: redis-cluster-data-4
     - name: redis-5
-      image: docker.io/library/redis:8.10.2
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --port
@@ -116,6 +126,8 @@ spec:
         - "5000"
         - --appendonly
         - "yes"
+        - --cluster-bus-port-protected-mode
+        - "no"
       ports:
         - containerPort: 16384
       volumeMounts:

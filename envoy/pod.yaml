@@ -6,7 +6,7 @@ metadata:
   name: envoy
 spec:
   containers:
-    - image: docker.io/envoyproxy/envoy:v1.39.0
+    - image: docker.io/envoyproxy/envoy:v1.40.2
       name: envoy
       ports:
         - containerPort: 80

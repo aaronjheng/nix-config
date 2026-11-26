@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: pyroscope
-      image: docker.io/grafana/pyroscope:2.3.2
+      image: docker.io/grafana/pyroscope:2.4.4
       ports:
         - containerPort: 4040
           hostPort: 4040

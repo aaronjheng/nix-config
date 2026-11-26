@@ -6,7 +6,7 @@ metadata:
   name: opensearch
 spec:
   containers:
-    - image: docker.io/opensearchproject/opensearch:2.5.0
+    - image: docker.io/opensearchproject/opensearch:2.19.8
       name: opensearch
       env:
         - name: cluster.name
@@ -27,7 +27,7 @@ spec:
           name: opensearch-data-pvc
         - mountPath: /usr/share/opensearch/logs
           name: opensearch-log-pvc
-    - image: docker.io/opensearchproject/opensearch-dashboards:2.5.0
+    - image: docker.io/opensearchproject/opensearch-dashboards:2.19.7
       name: opensearch-dashboards
       env:
         - name: OPENSEARCH_HOSTS

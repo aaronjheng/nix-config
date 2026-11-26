@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: redis
-      image: docker.io/library/redis:8.10.2
+      image: docker.io/library/redis:8.12.0
       args:
         - redis-server
         - --appendonly

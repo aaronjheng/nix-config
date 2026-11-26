@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: plantuml
-      image: docker.io/plantuml/plantuml-server:v1.2026.6
+      image: docker.io/plantuml/plantuml-server:v1.2026.10
       ports:
         - containerPort: 8080
           hostPort: 8181
