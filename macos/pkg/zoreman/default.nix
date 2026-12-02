@@ -16,8 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "aaronjheng";
     repo = "zoreman";
-    rev = "bdf971a2430193220e4e3f415d3d7e6c5ceb487e";
-    hash = "sha256-d2S4wT7PcBDmWJkGUilbjFUaAaGWklSKmsu3nLpZnmY=";
+    rev = "310f8fd";
+    hash = "sha256-NdmqYUL4Bm622Y4mNNNEC9e1niSTvy4TF0ovYkQfzHY=";
   };
 
   zigDeps = zig.fetchDeps {
