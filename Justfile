@@ -70,6 +70,17 @@ upgrade-nix:
     sudo -i nix upgrade-nix
     sudo launchctl kickstart -k system/org.nixos.nix-daemon
 
+# macOS: 用户级 + root 级旧代际 + store GC
+[macos]
+gc-nix:
+    nix-collect-garbage -d
+    sudo nix-collect-garbage -d
+
+# Linux/NixOS: root 跑一次,连系统代际和旧启动项一起清
+[linux]
+gc-nix:
+    sudo nix-collect-garbage -d
+
 [macos]
 uninstall-darwin:
     darwin-uninstaller
