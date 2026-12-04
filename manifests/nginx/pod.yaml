@@ -22,10 +22,10 @@ spec:
           name: nginx-ssl
   volumes:
     - hostPath:
-        path: /home/aaron/workspace/manifests/nginx/conf.d
+        path: /home/aaron/workspace/nix-config/manifests/nginx/conf.d
         type: File
       name: nginx-conf.d
     - hostPath:
-        path: /home/aaron/workspace/manifests/nginx/ssl
+        path: /home/aaron/workspace/nix-config/manifests/nginx/ssl
         type: File
       name: nginx-ssl

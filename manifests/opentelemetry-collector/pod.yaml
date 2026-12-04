@@ -24,6 +24,6 @@ spec:
           name: opentelemetry-collector-config
   volumes:
     - hostPath:
-        path: /home/aaron/workspace/manifests/opentelemetry-collector/opentelemetry-collector.yaml
+        path: /home/aaron/workspace/nix-config/manifests/opentelemetry-collector/opentelemetry-collector.yaml
         type: File
       name: opentelemetry-collector-config

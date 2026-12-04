@@ -16,6 +16,6 @@ spec:
           name: envoy-config
   volumes:
     - hostPath:
-        path: /home/aaron/workspace/manifests/envoy/
+        path: /home/aaron/workspace/nix-config/manifests/envoy/
         type: File
       name: envoy-config

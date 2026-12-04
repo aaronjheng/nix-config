@@ -23,7 +23,7 @@ spec:
   volumes:
     - name: prometheus-config-pvc
       hostPath:
-        path: /home/aaron/workspace/manifests/prometheus/prometheus.yaml
+        path: /home/aaron/workspace/nix-config/manifests/prometheus/prometheus.yaml
         type: File
     - name: prometheus-data-pvc
       persistentVolumeClaim:

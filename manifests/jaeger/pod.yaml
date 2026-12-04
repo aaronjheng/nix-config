@@ -19,7 +19,7 @@ spec:
           name: jaeger-temp
   volumes:
     - hostPath:
-        path: /home/aaron/workspace/manifests/jaeger/jaeger.yaml
+        path: /home/aaron/workspace/nix-config/manifests/jaeger/jaeger.yaml
         type: File
       name: jaeger-config
     - name: jaeger-temp

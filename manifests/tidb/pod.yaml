@@ -29,10 +29,10 @@ spec:
       persistentVolumeClaim:
         claimName: tidb-data
     - hostPath:
-        path: /home/aaron/workspace/manifests/tidb/config.toml
+        path: /home/aaron/workspace/nix-config/manifests/tidb/config.toml
         type: File
       name: tidb-config
     - hostPath:
-        path: /home/aaron/workspace/manifests/tidb/init.sql
+        path: /home/aaron/workspace/nix-config/manifests/tidb/init.sql
         type: File
       name: tidb-init
