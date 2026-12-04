@@ -1,0 +1,21 @@
+version: "0.2"
+ignorePaths: []
+dictionaryDefinitions: []
+dictionaries: []
+words: []
+ignoreWords:
+  - INITDB
+  - appendonly
+  - bitnami
+  - configdb
+  - envoyproxy
+  - googleapis
+  - jaegertracing
+  - pingcap
+  - redpanda
+  - redpandadata
+  - rocketmq
+  - unistore
+  - victoriametrics
+  - xpack
+import: []

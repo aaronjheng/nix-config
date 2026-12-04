@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: postgres
+  name: postgres
+spec:
+  containers:
+    - name: postgres
+      image: localhost/postgres:18.7-extensions
+      env:
+        - name: POSTGRES_USER
+          value: "postgres"
+        - name: POSTGRES_PASSWORD
+          value: "123456"
+      ports:
+        - containerPort: 5432
+          hostPort: 5432
+      volumeMounts:
+        - mountPath: /var/lib/postgresql
+          name: postgres-data-pvc
+  volumes:
+    - name: postgres-data-pvc
+      persistentVolumeClaim:
+        claimName: postgres-data
