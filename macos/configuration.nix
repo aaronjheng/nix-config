@@ -254,6 +254,7 @@
     btop
     buf
     chezmoi
+    (callPackage ./pkg/chrome-devtools-mcp { })
     clash-rs
     claude-code
     clipaste
@@ -296,6 +297,7 @@
     (callPackage ./pkg/pi-wrapped { })
     pnpm_10
     postgresql
+    pyright
     ripgrep
     (callPackage ./pkg/redis-cli { })
     ruff
@@ -307,6 +309,7 @@
     temporal-cli
     ty
     typescript
+    typescript-language-server
     uv
     vault-bin
     viu
