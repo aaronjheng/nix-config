@@ -259,7 +259,6 @@
     clipaste
     cue
     datadog-pup
-    diffoscope
     dingtalk-workspace-cli
     duckdb
     dust
@@ -297,7 +296,6 @@
     (callPackage ./pkg/pi-wrapped { })
     pnpm_10
     postgresql
-    pyright
     ripgrep
     (callPackage ./pkg/redis-cli { })
     ruff
@@ -309,7 +307,6 @@
     temporal-cli
     ty
     typescript
-    typescript-language-server
     uv
     vault-bin
     viu
