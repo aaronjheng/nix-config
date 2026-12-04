@@ -1,0 +1,4 @@
+# Collations as on staging: utf8mb4_unicode_ci compares case-insensitively (the v7.5 default).
+new_collations_enabled_on_first_bootstrap = true
+# Runs once, when the data directory is bootstrapped.
+initialize-sql-file = "/etc/tidb/init.sql"

@@ -11,9 +11,11 @@ ignoreWords:
   - envoyproxy
   - googleapis
   - jaegertracing
+  - pingcap
   - redpanda
   - redpandadata
   - rocketmq
+  - unistore
   - victoriametrics
   - xpack
 import: []

@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: tidb
+  name: tidb
+spec:
+  containers:
+    - name: tidb
+      image: docker.io/pingcap/tidb:v7.5.6
+      args:
+        - --store=unistore
+        - --path=/data
+        - --config=/etc/tidb/config.toml
+      ports:
+        - containerPort: 4000
+          hostPort: 4000
+        - containerPort: 10080
+          hostPort: 10080
+      volumeMounts:
+        - mountPath: /data
+          name: tidb-data-pvc
+        - mountPath: /etc/tidb/config.toml
+          name: tidb-config
+        - mountPath: /etc/tidb/init.sql
+          name: tidb-init
+  volumes:
+    - name: tidb-data-pvc
+      persistentVolumeClaim:
+        claimName: tidb-data
+    - hostPath:
+        path: /home/aaron/workspace/manifests/tidb/config.toml
+        type: File
+      name: tidb-config
+    - hostPath:
+        path: /home/aaron/workspace/manifests/tidb/init.sql
+        type: File
+      name: tidb-init
