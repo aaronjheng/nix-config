@@ -6,5 +6,5 @@
   networking.localHostName = "aarons-air";
 
   power.preventAutomaticSleepingOnPowerAdapter = true;
-
+  power.wakeForNetworkAccess = "onPowerAdapter";
 }
