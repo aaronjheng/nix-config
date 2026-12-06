@@ -29,6 +29,7 @@
     ShowPathbar = true; # Show the path bar
     ShowStatusBar = true; # Show the status bar
     FXPreferredViewStyle = "Nlsv"; # Default to list view
+    FXDefaultSearchScope = "SCcf"; # Search defaults to current folder
     NewWindowTarget = "Home"; # New windows open in home
   };
 
@@ -73,6 +74,10 @@
 
   system.defaults.CustomUserPreferences."com.apple.assistant.support" = {
     "Assistant Enabled" = false; # Siri off
+  };
+
+  system.defaults.CustomUserPreferences."com.apple.finder" = {
+    ShowRecentTags = false; # Hide recent tags in the sidebar
   };
 
   security.sudo.extraConfig = ''
