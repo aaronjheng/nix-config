@@ -68,16 +68,21 @@
     TrackpadThreeFingerDrag = true; # Dragging style: three finger drag
   };
 
-  system.defaults.CustomUserPreferences."com.apple.GameController" = {
-    bluetoothPrefsMenuLongPressAction = false;
-  };
+  # Free-form plist keys that have no official nix-darwin options.
+  # (The ByHost tapBehavior entry above stays next to trackpad.Clicking on
+  # purpose - the two keys form one toggle.)
+  system.defaults.CustomUserPreferences = {
+    "com.apple.GameController" = {
+      bluetoothPrefsMenuLongPressAction = false;
+    };
 
-  system.defaults.CustomUserPreferences."com.apple.assistant.support" = {
-    "Assistant Enabled" = false; # Siri off
-  };
+    "com.apple.assistant.support" = {
+      "Assistant Enabled" = false; # Siri off
+    };
 
-  system.defaults.CustomUserPreferences."com.apple.finder" = {
-    ShowRecentTags = false; # Hide recent tags in the sidebar
+    "com.apple.finder" = {
+      ShowRecentTags = false; # Hide recent tags in the sidebar
+    };
   };
 
   security.sudo.extraConfig = ''
