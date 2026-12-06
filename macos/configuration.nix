@@ -27,7 +27,15 @@
   system.defaults.finder = {
     AppleShowAllExtensions = true; # Show all filename extensions
     ShowPathbar = true; # Show the path bar
+    ShowStatusBar = true; # Show the status bar
+    FXPreferredViewStyle = "Nlsv"; # Default to list view
+    NewWindowTarget = "Home"; # New windows open in home
   };
+
+  # Mirror the current manual preferences so darwin-rebuild owns them.
+  system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true; # Auto dark/light
+  system.defaults.dock.tilesize = 41;
+  system.defaults.menuExtraClock.ShowDate = 0; # Hide date in the menu bar clock
 
   # Save screenshots and screen recordings to ~/Pictures/Screenshots.
   # The value must be an absolute path; ~ in the plist is not expanded.
