@@ -7,6 +7,7 @@
   imports = [
     <darwin-variant>
     ./module/power.nix
+    ./module/screenshots.nix
   ];
 
   nix.enable = false;
@@ -40,37 +41,33 @@
 
   # Save screenshots and screen recordings to ~/Pictures/Screenshots.
   # The value must be an absolute path; ~ in the plist is not expanded.
-  system.defaults.screencapture.location = "/Users/${config.system.primaryUser}/Pictures/Screenshots";
 
-  # Make sure the screenshot save directory exists and is owned by the user
-  # (activation runs as root, so chown is needed after mkdir).
-  system.activationScripts.preActivation.text = ''
-    mkdir -p "/Users/${config.system.primaryUser}/Pictures/Screenshots"
-    chown "${config.system.primaryUser}" "/Users/${config.system.primaryUser}/Pictures/Screenshots"
-  '';
 
   # System Settings → Trackpad → Point & Click: enable tap to click.
   # macOS writes two keys when this toggle is clicked; mirror both so behavior
   # and the UI toggle display stay consistent:
   # - `Clicking` (AppleMultitouchTrackpad + Bluetooth domains): read by the driver;
   # - `com.apple.mouse.tapBehavior` (per-host ByHost domain): read by the UI toggle.
-  system.defaults.trackpad.Clicking = true;
-  system.defaults.CustomUserPreferences."~${config.system.primaryUser}/Library/Preferences/ByHost/.GlobalPreferences" =
-    {
-      "com.apple.mouse.tapBehavior" = 1;
-    };
+
 
   # System Settings → Accessibility → Pointer Control → Trackpad Options:
   # enable dragging with the three-finger drag style
   system.defaults.trackpad = {
+    Clicking = true;
+
     Dragging = true; # Check "Enable dragging"
     DragLock = false; # Do not use the "with drag lock" style
     TrackpadThreeFingerDrag = true; # Dragging style: three finger drag
   };
 
+  # Per-host UI mirror of `Clicking` above (read by the System Settings toggle).
+  system.defaults.CustomUserPreferences."~${config.system.primaryUser}/Library/Preferences/ByHost/.GlobalPreferences" = {
+    "com.apple.mouse.tapBehavior" = 1;
+  };
+
   # Free-form plist keys that have no official nix-darwin options.
-  # (The ByHost tapBehavior entry above stays next to trackpad.Clicking on
-  # purpose - the two keys form one toggle.)
+  # (The ByHost tapBehavior entry above mirrors trackpad.Clicking - the two
+  # keys form one toggle.)
   system.defaults.CustomUserPreferences = {
     "com.apple.GameController" = {
       bluetoothPrefsMenuLongPressAction = false;
