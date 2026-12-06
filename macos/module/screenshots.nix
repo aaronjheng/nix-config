@@ -2,16 +2,20 @@
 {
   options.screenshots = {
     directory = lib.mkOption {
-      type = lib.types.str;
-      default = "/Users/${config.system.primaryUser}/Pictures/Screenshots";
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "/Users/johndoe/Pictures/Screenshots";
       description = ''
         Screenshot save directory (System Settings → Screen Capture → "Save to").
         Must be an absolute path; ~ is not expanded in the plist.
+
+        Setting it enables the module; leaving it `null` makes the import a
+        no-op.
       '';
     };
   };
 
-  config = {
+  config = lib.mkIf (config.screenshots.directory != null) {
     system.defaults.screencapture.location = config.screenshots.directory;
 
     # macOS does not create the target directory itself, and the activation

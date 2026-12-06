@@ -3,6 +3,10 @@
   config,
   ...
 }:
+let
+  # Single definition of the primary user's home, referenced everywhere below.
+  primaryUserHome = "/Users/${config.system.primaryUser}";
+in
 {
   imports = [
     <darwin-variant>
@@ -26,29 +30,27 @@
   system.tools.darwin-uninstaller.enable = false;
 
   system.defaults.finder = {
-    AppleShowAllExtensions = true; # Show all filename extensions
-    ShowPathbar = true; # Show the path bar
-    ShowStatusBar = true; # Show the status bar
-    FXPreferredViewStyle = "Nlsv"; # Default to list view
-    FXDefaultSearchScope = "SCcf"; # Search defaults to current folder
-    NewWindowTarget = "Home"; # New windows open in home
+    AppleShowAllExtensions = true;
+    ShowPathbar = true;
+    ShowStatusBar = true;
+    FXPreferredViewStyle = "Nlsv"; # list view
+    FXDefaultSearchScope = "SCcf"; # search in the current folder
+    NewWindowTarget = "Home";
   };
 
-  # Mirror the current manual preferences so darwin-rebuild owns them.
-  system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true; # Auto dark/light
+  # Captured from the pre-nix-darwin manual setup; darwin-rebuild owns them.
+  system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true;
   system.defaults.dock.tilesize = 41;
-  system.defaults.menuExtraClock.ShowDate = 0; # Hide date in the menu bar clock
+  system.defaults.menuExtraClock.ShowDate = 0; # 0 hides the date
 
-  # Screenshot save location (module: ./module/screenshots.nix).
-  screenshots.directory = "/Users/${config.system.primaryUser}/Pictures/Screenshots";
+  # Screenshot save location; setting it enables ./module/screenshots.nix.
+  screenshots.directory = "${primaryUserHome}/Pictures/Screenshots";
 
-  # System Settings → Trackpad → Point & Click: macOS writes two keys for the
-  # "Tap to click" toggle - `Clicking` (driver) and the per-host `tapBehavior`
-  # mirrored below (System Settings UI). Both are set to keep them in sync.
-
-
-  # System Settings → Accessibility → Pointer Control → Trackpad Options:
-  # enable dragging with the three-finger drag style
+  # System Settings → Trackpad: "Tap to click" writes two keys - `Clicking`
+  # below (read by the driver) and the per-host `tapBehavior` mirrored right
+  # after this block (read by the System Settings UI). Set both to keep the
+  # toggle and its UI in sync.
+  # Trackpad Options: three-finger drag behaviour.
   system.defaults.trackpad = {
     Clicking = true;
 
@@ -57,14 +59,12 @@
     TrackpadThreeFingerDrag = true; # Dragging style: three finger drag
   };
 
-  # Per-host UI mirror of `Clicking` above (read by the System Settings toggle).
+  # Per-host mirror of `Clicking` above.
   system.defaults.CustomUserPreferences."~${config.system.primaryUser}/Library/Preferences/ByHost/.GlobalPreferences" = {
     "com.apple.mouse.tapBehavior" = 1;
   };
 
   # Free-form plist keys that have no official nix-darwin options.
-  # (The ByHost tapBehavior entry above mirrors trackpad.Clicking - the two
-  # keys form one toggle.)
   system.defaults.CustomUserPreferences = {
     "com.apple.GameController" = {
       bluetoothPrefsMenuLongPressAction = false;
@@ -96,16 +96,6 @@
     '';
   };
 
-  # claude-code (nixpkgs) bakes in CLAUDE_CODE_CERT_STORE=system, which on
-  # darwin makes Bun read only certs explicitly trusted in the keychain search
-  # list — Apple's built-in roots in
-  # /System/Library/Keychains/SystemRootCertificates.keychain are excluded, so
-  # every public TLS verification fails with UNABLE_TO_GET_ISSUER_CERT_LOCALLY.
-  # "bundled,system" restores the bundled Mozilla roots while still honouring
-  # CAs added to the keychain (corporate proxies etc.).
-  # https://github.com/NixOS/nixpkgs/issues/579204
-  environment.variables.CLAUDE_CODE_CERT_STORE = "bundled,system";
-
   environment.shells = with pkgs; [
     zsh
   ];
@@ -129,6 +119,17 @@
     vista-fonts
   ];
 
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    enableGlobalCompInit = false;
+    enableSyntaxHighlighting = true;
+    enableFzfCompletion = true;
+    enableAutosuggestions = true;
+  };
+
+  services.openssh.enable = true;
+
   launchd.daemons.nix-collect-garbage = {
     serviceConfig = {
       ProgramArguments = [
@@ -147,111 +148,98 @@
     };
   };
 
-  launchd.user.agents = {
-    brew-cleanup = {
-      serviceConfig = {
-        ProgramArguments = [
-          "/opt/homebrew/bin/brew"
-          "cleanup"
-          "--prune"
-          "all"
-        ];
+  launchd.user.agents.brew-cleanup = {
+    serviceConfig = {
+      ProgramArguments = [
+        "/opt/homebrew/bin/brew"
+        "cleanup"
+        "--prune"
+        "all"
+      ];
 
-        StartCalendarInterval = {
-          Hour = 0;
-          Minute = 1;
-        };
-
-        StandardOutPath = "/Users/${config.system.primaryUser}/Library/Logs/brew-cleanup.log";
-        StandardErrorPath = "/Users/${config.system.primaryUser}/Library/Logs/brew-cleanup.log";
+      StartCalendarInterval = {
+        Hour = 0;
+        Minute = 1;
       };
-    };
 
-    chezmoi-update = {
-      serviceConfig = {
-        ProgramArguments = [
-          "${pkgs.chezmoi}/bin/chezmoi"
-          "update"
-          "--apply"
-        ];
-
-        StartCalendarInterval = {
-          Hour = 0;
-          Minute = 1;
-        };
-
-        StandardOutPath = "/Users/${config.system.primaryUser}/Library/Logs/chezmoi-update.log";
-        StandardErrorPath = "/Users/${config.system.primaryUser}/Library/Logs/chezmoi-update.log";
-      };
-    };
-
-    clash = {
-      serviceConfig = {
-        LimitLoadToSessionType = [
-          "Aqua"
-          "Background"
-          "LoginWindow"
-          "StandardIO"
-          "System"
-        ];
-
-        SoftResourceLimits = {
-          NumberOfFiles = 65536;
-        };
-
-        ProgramArguments = [
-          "${pkgs.clash-rs}/bin/clash"
-          "-f"
-          "/Users/${config.system.primaryUser}/.config/clash/config.yaml"
-          "-d"
-          "/Users/${config.system.primaryUser}/.local/state/clash"
-        ];
-
-        KeepAlive = true;
-        RunAtLoad = true;
-
-        StandardOutPath = "/Users/${config.system.primaryUser}/Library/Logs/clash.log";
-        StandardErrorPath = "/Users/${config.system.primaryUser}/Library/Logs/clash.log";
-      };
-    };
-
-    clipaste = {
-      serviceConfig = {
-        LimitLoadToSessionType = [
-          "Aqua"
-          "Background"
-          "LoginWindow"
-          "StandardIO"
-          "System"
-        ];
-
-        SoftResourceLimits = {
-          NumberOfFiles = 65536;
-        };
-
-        ProgramArguments = [
-          "${pkgs.clipaste}/bin/clipaste"
-        ];
-
-        KeepAlive = true;
-        RunAtLoad = true;
-
-        StandardOutPath = "/Users/${config.system.primaryUser}/Library/Logs/clipaste.log";
-        StandardErrorPath = "/Users/${config.system.primaryUser}/Library/Logs/clipaste.log";
-      };
+      StandardOutPath = "${primaryUserHome}/Library/Logs/brew-cleanup.log";
+      StandardErrorPath = "${primaryUserHome}/Library/Logs/brew-cleanup.log";
     };
   };
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    enableGlobalCompInit = false;
-    enableSyntaxHighlighting = true;
-    enableFzfCompletion = true;
-    enableAutosuggestions = true;
+  launchd.user.agents.chezmoi-update = {
+    serviceConfig = {
+      ProgramArguments = [
+        "${pkgs.chezmoi}/bin/chezmoi"
+        "update"
+        "--apply"
+      ];
+
+      StartCalendarInterval = {
+        Hour = 0;
+        Minute = 1;
+      };
+
+      StandardOutPath = "${primaryUserHome}/Library/Logs/chezmoi-update.log";
+      StandardErrorPath = "${primaryUserHome}/Library/Logs/chezmoi-update.log";
+    };
   };
 
-  services.openssh.enable = true;
+  launchd.user.agents.clash = {
+    serviceConfig = {
+      LimitLoadToSessionType = [
+        "Aqua"
+        "Background"
+        "LoginWindow"
+        "StandardIO"
+        "System"
+      ];
+
+      SoftResourceLimits = {
+        NumberOfFiles = 65536;
+      };
+
+      ProgramArguments = [
+        "${pkgs.clash-rs}/bin/clash"
+        "-f"
+        "${primaryUserHome}/.config/clash/config.yaml"
+        "-d"
+        "${primaryUserHome}/.local/state/clash"
+      ];
+
+      KeepAlive = true;
+      RunAtLoad = true;
+
+      StandardOutPath = "${primaryUserHome}/Library/Logs/clash.log";
+      StandardErrorPath = "${primaryUserHome}/Library/Logs/clash.log";
+    };
+  };
+
+  launchd.user.agents.clipaste = {
+    serviceConfig = {
+      LimitLoadToSessionType = [
+        "Aqua"
+        "Background"
+        "LoginWindow"
+        "StandardIO"
+        "System"
+      ];
+
+      SoftResourceLimits = {
+        NumberOfFiles = 65536;
+      };
+
+      ProgramArguments = [
+        "${pkgs.clipaste}/bin/clipaste"
+      ];
+
+      KeepAlive = true;
+      RunAtLoad = true;
+
+      StandardOutPath = "${primaryUserHome}/Library/Logs/clipaste.log";
+      StandardErrorPath = "${primaryUserHome}/Library/Logs/clipaste.log";
+    };
+  };
 
   users.users.aaron.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOX8ktOiPEPgsSBqx8OKMSYJ7opYbQe34aT0wmwfyUiX aaron@aarons"
