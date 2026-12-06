@@ -39,6 +39,9 @@
   system.defaults.dock.tilesize = 41;
   system.defaults.menuExtraClock.ShowDate = 0; # Hide date in the menu bar clock
 
+  # Screenshot save location (module: ./module/screenshots.nix).
+  screenshots.directory = "Pictures/Screenshots";
+
   # Save screenshots and screen recordings to ~/Pictures/Screenshots.
   # The value must be an absolute path; ~ in the plist is not expanded.
 
