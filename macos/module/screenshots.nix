@@ -1,30 +1,25 @@
 { config, lib, ... }:
-
-let
-  cfg = config.screenshots;
-  screenshotDir = "/Users/${config.system.primaryUser}/${cfg.directory}";
-in
 {
   options.screenshots = {
     directory = lib.mkOption {
       type = lib.types.str;
-      default = "Pictures/Screenshots";
+      default = "/Users/${config.system.primaryUser}/Pictures/Screenshots";
       description = ''
-        Screenshot save directory, relative to the primary user's home
-        (System Settings → Screen Capture → "Save to").
+        Screenshot save directory (System Settings → Screen Capture → "Save to").
+        Must be an absolute path; ~ is not expanded in the plist.
       '';
     };
   };
 
   config = {
-    system.defaults.screencapture.location = screenshotDir;
+    system.defaults.screencapture.location = config.screenshots.directory;
 
     # macOS does not create the target directory itself, and the activation
     # phase runs as root, so the directory has to be created and handed back
     # to the primary user - otherwise screenshots fail silently.
     system.activationScripts.preActivation.text = ''
-      mkdir -p "${screenshotDir}"
-      chown "${config.system.primaryUser}" "${screenshotDir}"
+      mkdir -p "${config.screenshots.directory}"
+      chown "${config.system.primaryUser}" "${config.screenshots.directory}"
     '';
   };
 }

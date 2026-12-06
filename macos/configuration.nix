@@ -40,17 +40,11 @@
   system.defaults.menuExtraClock.ShowDate = 0; # Hide date in the menu bar clock
 
   # Screenshot save location (module: ./module/screenshots.nix).
-  screenshots.directory = "Pictures/Screenshots";
+  screenshots.directory = "/Users/${config.system.primaryUser}/Pictures/Screenshots";
 
-  # Save screenshots and screen recordings to ~/Pictures/Screenshots.
-  # The value must be an absolute path; ~ in the plist is not expanded.
-
-
-  # System Settings → Trackpad → Point & Click: enable tap to click.
-  # macOS writes two keys when this toggle is clicked; mirror both so behavior
-  # and the UI toggle display stay consistent:
-  # - `Clicking` (AppleMultitouchTrackpad + Bluetooth domains): read by the driver;
-  # - `com.apple.mouse.tapBehavior` (per-host ByHost domain): read by the UI toggle.
+  # System Settings → Trackpad → Point & Click: macOS writes two keys for the
+  # "Tap to click" toggle - `Clicking` (driver) and the per-host `tapBehavior`
+  # mirrored below (System Settings UI). Both are set to keep them in sync.
 
 
   # System Settings → Accessibility → Pointer Control → Trackpad Options:
