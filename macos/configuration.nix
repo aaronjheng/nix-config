@@ -71,6 +71,10 @@
     bluetoothPrefsMenuLongPressAction = false;
   };
 
+  system.defaults.CustomUserPreferences."com.apple.assistant.support" = {
+    "Assistant Enabled" = false; # Siri off
+  };
+
   security.sudo.extraConfig = ''
     %admin       ALL=(ALL) NOPASSWD: ALL
 
