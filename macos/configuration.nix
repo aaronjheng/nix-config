@@ -29,6 +29,12 @@ in
 
   system.tools.darwin-uninstaller.enable = false;
 
+  # User preferences owned by darwin-rebuild: captured from the manual
+  # pre-nix-darwin setup and from the other machine. Grouped by domain;
+  # keys without a first-class nix-darwin option live in
+  # CustomUserPreferences at the bottom of this section.
+
+  # Finder
   system.defaults.finder = {
     AppleShowAllExtensions = true;
     ShowPathbar = true;
@@ -38,22 +44,30 @@ in
     NewWindowTarget = "Home";
   };
 
-  # Captured from the pre-nix-darwin manual setup; darwin-rebuild owns them.
-  system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true;
-  system.defaults.NSGlobalDomain.NSAutomaticCapitalizationEnabled = false;
-  system.defaults.NSGlobalDomain.NSAutomaticSpellingCorrectionEnabled = false;
-  system.defaults.dock.tilesize = 41;
-  system.defaults.dock.show-recents = false; # Hide "recent apps" in the Dock
+  # Global domain
+  system.defaults.NSGlobalDomain = {
+    AppleInterfaceStyleSwitchesAutomatically = true; # Auto dark/light
+    NSAutomaticCapitalizationEnabled = false;
+    NSAutomaticSpellingCorrectionEnabled = false;
+  };
+
+  # Dock
+  system.defaults.dock = {
+    tilesize = 41;
+    show-recents = false; # Hide "recent apps" in the Dock
+  };
+
+  # Menu bar clock
   system.defaults.menuExtraClock.ShowDate = 0; # 0 hides the date
 
   # Screenshot save location; setting it enables ./module/screenshots.nix.
   screenshots.directory = "${primaryUserHome}/Pictures/Screenshots";
 
-  # System Settings → Trackpad: "Tap to click" writes two keys - `Clicking`
-  # below (read by the driver) and the per-host `tapBehavior` mirrored right
-  # after this block (read by the System Settings UI). Set both to keep the
-  # toggle and its UI in sync.
-  # Trackpad Options: three-finger drag behaviour.
+  # Trackpad. System Settings → Trackpad: "Tap to click" writes two keys -
+  # `Clicking` below (read by the driver) and the per-host `tapBehavior`
+  # mirrored in CustomUserPreferences (read by the System Settings UI).
+  # Set both to keep the toggle and its UI in sync. Trackpad Options:
+  # three-finger drag behaviour.
   system.defaults.trackpad = {
     Clicking = true;
 
@@ -62,16 +76,16 @@ in
     TrackpadThreeFingerDrag = true; # Dragging style: three finger drag
   };
 
-  # Per-host mirror of `Clicking` above.
-  system.defaults.CustomUserPreferences."~${config.system.primaryUser}/Library/Preferences/ByHost/.GlobalPreferences" = {
-    "com.apple.mouse.tapBehavior" = 1;
-  };
-
-  # Free-form plist keys that have no official nix-darwin options.
+  # Free-form plist keys that have no first-class nix-darwin options.
   system.defaults.CustomUserPreferences = {
     "NSGlobalDomain" = {
       AppleLanguages = [ "zh-Hans-CN" ];
       AppleLocale = "zh_CN";
+    };
+
+    # Per-host mirror of trackpad `Clicking` above.
+    "~${config.system.primaryUser}/Library/Preferences/ByHost/.GlobalPreferences" = {
+      "com.apple.mouse.tapBehavior" = 1;
     };
 
     "com.apple.GameController" = {
