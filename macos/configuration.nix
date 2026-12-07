@@ -40,7 +40,10 @@ in
 
   # Captured from the pre-nix-darwin manual setup; darwin-rebuild owns them.
   system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true;
+  system.defaults.NSGlobalDomain.NSAutomaticCapitalizationEnabled = false;
+  system.defaults.NSGlobalDomain.NSAutomaticSpellingCorrectionEnabled = false;
   system.defaults.dock.tilesize = 41;
+  system.defaults.dock.show-recents = false; # Hide "recent apps" in the Dock
   system.defaults.menuExtraClock.ShowDate = 0; # 0 hides the date
 
   # Screenshot save location; setting it enables ./module/screenshots.nix.
@@ -66,6 +69,11 @@ in
 
   # Free-form plist keys that have no official nix-darwin options.
   system.defaults.CustomUserPreferences = {
+    "NSGlobalDomain" = {
+      AppleLanguages = [ "zh-Hans-CN" ];
+      AppleLocale = "zh_CN";
+    };
+
     "com.apple.GameController" = {
       bluetoothPrefsMenuLongPressAction = false;
     };
