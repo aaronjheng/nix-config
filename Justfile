@@ -61,6 +61,7 @@ rebuild-dotfiles:
 upgrade: update rebuild rebuild-dotfiles
     brew update
     brew upgrade -y
+    skills update --global
 
 [linux]
 upgrade: update rebuild rebuild-dotfiles
