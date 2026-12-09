@@ -295,14 +295,12 @@ in
     gcx
     gh
     ghostscript
-    glow
     go
     gojq
     golangci-lint
     gopls
     hunk
     imagemagick
-    jd-diff-patch
     jujutsu
     just
     just-lsp
