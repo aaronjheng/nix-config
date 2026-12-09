@@ -14,11 +14,11 @@
   src = fetchFromGitHub {
     owner = "aaronjheng";
     repo = "kafka-cli";
-    rev = "a0fb7fcb1ce89d48bdfb481d6255ff1bc3470c8b";
-    hash = "sha256-z7Qg+xV9XZaeyGZvcflbD1BsTwv4WFYcxdE19q5mvPk=";
+    rev = "aea3e671";
+    hash = "sha256-d8kvWgOr4af9f86gJrXWpqCJZjDjrG/8fsBHtph46wY=";
   };
 
-  vendorHash = "sha256-3cD+IzgJW8hyim9CofAWlo+JQI6vhQMQVqW7TLA4M7Q=";
+  vendorHash = "sha256-Z+1LVAvrGuVhm5b2L4/BP1rchYOuxAZ0NsHHxcmdrYc=";
 
   excludedPackages = [
     "test"

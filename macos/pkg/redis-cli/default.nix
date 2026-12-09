@@ -14,11 +14,11 @@
   src = fetchFromGitHub {
     owner = "aaronjheng";
     repo = "redis-cli";
-    rev = "78bb388c1ed3da3e9f37b96005fbf5abdb6931e3";
-    hash = "sha256-wwukow7cIu4MXVzJDNT4toZkgcnKmp7Du2cL5cwo3EI=";
+    rev = "a0131643";
+    hash = "sha256-2yQv0Qk58qE4EZq1Ef5sJRAj03sAeJAgA8vhO6xa2EI=";
   };
 
-  vendorHash = "sha256-wpxwgnlO/y5oUk6Yypq0jPcEJ4SZF6jLYTNF4PB6Zc4=";
+  vendorHash = "sha256-NUg2qNVBHI/FSMB6DQ1t9cR5esAhAYsAl/9g7S7w3dc=";
 
   nativeBuildInputs = [
     installShellFiles
