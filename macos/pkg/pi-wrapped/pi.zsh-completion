@@ -1,7 +1,11 @@
 #compdef pi
 
 # pi - AI coding assistant shell completion (zsh)
-# Covers all static built-in subcommands and flags from pi --help (pi 1.5.2).
+# Covers all static built-in subcommands and flags from pi --help (pi 1.8.0).
+#
+# Provider list: built-in registry plus remote-catalog providers verified via
+# `pi auth print-api-key --provider <id>` (Unknown provider = invalid).
+# The remote catalog is dynamic; re-verify new IDs before adding them here.
 #
 # Usage:
 #   pi [global flags] <subcommand> [subcommand args]
@@ -39,6 +43,8 @@ _pi() {
     'zai-coding-cn:ZAI Coding Plan (China)'
     'opencode:OpenCode Zen'
     'opencode-go:OpenCode Go'
+    'opencode-free:OpenCode Free'
+    'hyper:Hyper'
     'huggingface:Hugging Face'
     'fireworks:Fireworks AI'
     'together:Together AI'
@@ -53,6 +59,8 @@ _pi() {
     'qwen-token-plan-cn:Qwen Token Plan (China)'
     'qwen-token-plan-individual:Qwen Token Plan (Individual)'
     'qwen-token-plan-individual-cn:Qwen Token Plan (Individual, China)'
+    'qwen-token-plan-team:Qwen Token Plan (Team)'
+    'qwen-token-plan-team-cn:Qwen Token Plan (Team, China)'
     'xiaomi:Xiaomi MiMo'
     'xiaomi-token-plan-cn:Xiaomi MiMo Token Plan (China)'
     'xiaomi-token-plan-ams:Xiaomi MiMo Token Plan (Amsterdam)'
@@ -144,6 +152,7 @@ _pi() {
     '--session-id[Use the existing session with this ID in the current directory, creating it otherwise]:id:' \
     '--fork[Fork a session by file path or full/partial ID into the current directory]:file:_files' \
     '--session-dir[Directory for session storage]:dir:_files -/' \
+    '--agent-dir[Config directory for settings, auth, and resources]:dir:_files -/' \
     '--no-session[Do not save session (ephemeral)]' \
     {-n,--name}'[Set session display name]:name:' \
     '--models[Comma-separated model patterns for Ctrl+P cycling]:patterns:' \
@@ -166,7 +175,7 @@ _pi() {
     '--use-theme[Set the initial interactive theme for this run]:theme:' \
     '--no-themes[Disable theme discovery]' \
     {-nc,--no-context-files}'[Disable AGENTS.md and CLAUDE.md discovery]' \
-    '--export[Export session file to HTML and exit]:session file:_files' \
+    '--export[Export session file to HTML and exit]:session file:_files ::output path:_files' \
     '--list-models[List available models with optional search]:search term:' \
     '--verbose[Force verbose startup]' \
     '--tui-mode[TUI mode]:mode:->tui_modes' \
