@@ -1,14 +1,40 @@
+diff --git a/README.md b/README.md
+index 9738de3..e939e1f 100644
+--- a/README.md
++++ b/README.md
+@@ -95,6 +95,9 @@ Aliases are case-sensitive. The display determines which controls and values it
+ | `pbp-input` | `pi` | Secondary Dell PIP/PBP input. DisplayPort 1 = 15, DisplayPort 2 = 16, HDMI 1 = 17, HDMI 2 = 18, HDMI 1 + HDMI 2 + DisplayPort 1 = 15953. |
+ | `kvm` | `k` | Dell KVM. Set 1728 for USB 1–4 order or 65280 to switch to the next device on supported models. |
+ | `asus-kvm` | | USB upstream on supported ASUS displays (e.g. XG27UCDMG) with Auto KVM disabled. USB-B = 2, USB-C = 3. |
++| `temp` | | Color temperature preset (VCP 0x14). MCCS values: 1 = sRGB, 2 = native, 3 = 4000K, 4 = 5000K, 5 = 6500K, 6 = 7500K, 7 = 8200K, 8 = 9300K, 10 = User 1, 11 = User 2. |
++| `gamma` | | Gamma (VCP 0x72). Not supported by all displays. |
++| `blackv` | | Video black level, V (VCP 0x6C). |
+ 
+ ## Display selection
+ 
 diff --git a/sources/m1ddc.m b/sources/m1ddc.m
-index f88a20b..0d77713 100644
+index f88a20b..038ea21 100644
 --- a/sources/m1ddc.m
 +++ b/sources/m1ddc.m
-@@ -196,6 +196,10 @@ static UInt8 attrCodeFromCommand(char *command) {
+@@ -66,6 +66,12 @@ static void printUsage() {
+     "  kvm (k)                      Dell KVM. USB 1-4 order = 1728, next device = 65280.\n"
+     "  asus-kvm                     ASUS USB upstream (e.g. XG27UCDMG, Auto KVM disabled).\n"
+     "                               USB-B = 2, USB-C = 3.\n"
++    "  temp                         Color temperature preset (VCP 0x14). MCCS values:\n"
++    "                               1 = sRGB, 2 = native, 3 = 4000K, 4 = 5000K,\n"
++    "                               5 = 6500K, 6 = 7500K, 7 = 8200K, 8 = 9300K,\n"
++    "                               10 (0x0A) = User 1, 11 (0x0B) = User 2.\n"
++    "  gamma                        Gamma (VCP 0x72). Not supported by all displays.\n"
++    "  blackv                       Video black level, V (VCP 0x6C).\n"
+     "\n"
+     "Display selection\n"
+     "  display list [detailed]      List displays from the macOS scan (up to %d online displays).\n"
+@@ -196,6 +202,9 @@ static UInt8 attrCodeFromCommand(char *command) {
      else if (STR_EQ(command, "pbp-input") || STR_EQ(command, "pi")) { return PBP_INPUT; }
      else if (STR_EQ(command, "kvm") || STR_EQ(command, "k")) { return KVM; }
      else if (STR_EQ(command, "asus-kvm")) { return ASUS_KVM; }
 +    else if (STR_EQ(command, "temp")) { return 0x14; }
-+    else if (STR_EQ(command, "dmode")) { return 0xDC; }
-+    else if (STR_EQ(command, "gamma")) { return 0x73; }
++    else if (STR_EQ(command, "gamma")) { return 0x72; }
 +    else if (STR_EQ(command, "blackv")) { return 0x6C; }
      return 0x00;
  }
