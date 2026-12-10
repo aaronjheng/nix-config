@@ -1,0 +1,15 @@
+diff --git a/sources/m1ddc.m b/sources/m1ddc.m
+index f88a20b..0d77713 100644
+--- a/sources/m1ddc.m
++++ b/sources/m1ddc.m
+@@ -196,6 +196,10 @@ static UInt8 attrCodeFromCommand(char *command) {
+     else if (STR_EQ(command, "pbp-input") || STR_EQ(command, "pi")) { return PBP_INPUT; }
+     else if (STR_EQ(command, "kvm") || STR_EQ(command, "k")) { return KVM; }
+     else if (STR_EQ(command, "asus-kvm")) { return ASUS_KVM; }
++    else if (STR_EQ(command, "temp")) { return 0x14; }
++    else if (STR_EQ(command, "dmode")) { return 0xDC; }
++    else if (STR_EQ(command, "gamma")) { return 0x73; }
++    else if (STR_EQ(command, "blackv")) { return 0x6C; }
+     return 0x00;
+ }
+ 

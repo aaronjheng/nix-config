@@ -307,6 +307,7 @@ in
     k6
     (callPackage ./pkg/kafka-cli { })
     kubectl
+    (callPackage ./pkg/m1ddc { })
     mediainfo
     mysql-shell
     nmap
