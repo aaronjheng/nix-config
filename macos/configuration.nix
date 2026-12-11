@@ -10,6 +10,7 @@ in
 {
   imports = [
     <darwin-variant>
+    ./module/container.nix
     ./module/power.nix
     ./module/screenshots.nix
   ];
@@ -283,6 +284,7 @@ in
     clash-rs
     claude-code
     clipaste
+    (callPackage ./pkg/container { })
     cue
     datadog-pup
     dingtalk-workspace-cli
