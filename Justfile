@@ -76,6 +76,7 @@ upgrade-nix:
 gc-nix:
     nix-collect-garbage -d
     sudo nix-collect-garbage -d
+    sudo sh -c 'rm -rf /nix/var/nix/builds/*'
 
 # Linux/NixOS: root 跑一次,连系统代际和旧启动项一起清
 [linux]
