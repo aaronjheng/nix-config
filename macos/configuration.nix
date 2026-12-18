@@ -50,12 +50,15 @@ in
     AppleInterfaceStyleSwitchesAutomatically = true; # Auto dark/light
     NSAutomaticCapitalizationEnabled = false;
     NSAutomaticSpellingCorrectionEnabled = false;
+    AppleEnableSwipeNavigateWithScrolls = false;
+    AppleReduceDesktopTinting = true;
   };
 
   # Dock
   system.defaults.dock = {
     tilesize = 41;
     show-recents = false; # Hide "recent apps" in the Dock
+    mineffect = "scale";
   };
 
   # Menu bar clock
