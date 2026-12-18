@@ -100,6 +100,35 @@ in
     "com.apple.finder" = {
       ShowRecentTags = false; # Hide recent tags in the sidebar
     };
+
+    # Rex terminal GUI preferences. Values mirror what the Rex settings UI
+    # wrote here; they are re-applied on every darwin-rebuild switch, so a
+    # change made in the Rex UI is reverted at the next rebuild - edit here
+    # instead and mirror any intentional UI change back into this file.
+    "com.superlogical.rex" = {
+      # Appearance / workspace behaviour
+      "Workspace.appearance" = "dark";
+      "Workspace.darkThemeID" = "merino-dark";
+      "Workspace.lightThemeID" = "merino-light";
+      "Workspace.darkUsesExtendedThemePalette" = true;
+      "Workspace.lightUsesExtendedThemePalette" = true;
+      "Workspace.interfaceStyle" = "useTheme";
+      "Workspace.animationStyle" = "off";
+      "Workspace.paneDensity" = "compact";
+      "Workspace.focusFollowsMouse" = true;
+      "Workspace.activityGrouping" = "priority";
+      "Workspace.activityGroupingResetToPriority" = true;
+      "Workspace.prefersSampledPaneRim" = true;
+      # Updates: manual, never auto
+      "RexAppUpdateAutomation" = "notify";
+      "RexAppUpdateCheckFrequency" = "manual";
+      "SUEnableAutomaticChecks" = false;
+      "SUAutomaticallyUpdate" = false;
+      # Skip first-run prompts on new machines
+      "Onboarding.firstRun" = "done";
+      "Shortcuts.newSessionSwapPrompt" = "asked";
+      "Shortcuts.tabMoveArrowsPrompt" = "asked";
+    };
   };
 
   security.sudo.extraConfig = ''
