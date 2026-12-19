@@ -42,7 +42,7 @@ in
     ShowStatusBar = true;
     FXPreferredViewStyle = "Nlsv"; # list view
     FXDefaultSearchScope = "SCcf"; # search in the current folder
-    NewWindowTarget = "PfHm"; # Finder's canonical enum for "Home"
+    NewWindowTarget = "Home";
   };
 
   # Global domain
