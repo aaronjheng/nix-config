@@ -122,6 +122,23 @@ in
       "Workspace.activityGrouping" = "priority";
       "Workspace.activityGroupingResetToPriority" = true;
       "Workspace.prefersSampledPaneRim" = true;
+      # Terminal & toolbar: user-chosen in the Rex UI, app defaults differ
+      "Workspace.terminalFontName" = "Consolas";
+      "Workspace.terminalFontPointSize" = 14.0;
+      "Workspace.terminalCursorStyle" = "block";
+      "Workspace.terminalCursorStyleForced" = true; # ignore program cursor-shape requests
+      "Workspace.terminalCursorBlinkIntervalMilliseconds" = 0; # blink speed = Off
+      "Workspace.terminalCursorBlinkUsesCustomInterval" = false;
+      "Workspace.terminalCopyOnSelect" = true;
+      "Workspace.terminalCellHeightPercent" = 2.0; # companion of paneDensity = compact
+      "Workspace.tabStyle" = "vertical";
+      "Workspace.tabIconTintMode" = "off";
+      "Workspace.sidebarPosition" = "left";
+      # General > Startup: show a window when Rex opens
+      "Workspace.showsWindowOnLaunch" = true;
+      # CLI remote control & agent behaviour
+      "rex.client.remoteControl" = true;
+      "rex.agents.names-sessions" = true;
       # Updates: manual, never auto
       "RexAppUpdateAutomation" = "notify";
       "RexAppUpdateCheckFrequency" = "manual";
