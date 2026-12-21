@@ -370,7 +370,7 @@ in
     oxfmt
     oxlint
     (callPackage ./pkg/pi-wrapped { })
-    pnpm_10
+    pnpm
     postgresql
     pyright
     ripgrep
