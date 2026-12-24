@@ -57,14 +57,18 @@ update:
 rebuild-dotfiles:
     chezmoi update --apply --force
 
+update-pi:
+    pi update --extensions
+    pi update --models
+
 [macos]
-upgrade: update rebuild rebuild-dotfiles
+upgrade: update rebuild rebuild-dotfiles update-pi
     brew update
     brew upgrade -y
     skills update --global -y
 
 [linux]
-upgrade: update rebuild rebuild-dotfiles
+upgrade: update rebuild rebuild-dotfiles update-pi
 
 [macos]
 upgrade-nix:
