@@ -16,13 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "aaronjheng";
     repo = "zoreman";
-    rev = "310f8fd";
-    hash = "sha256-NdmqYUL4Bm622Y4mNNNEC9e1niSTvy4TF0ovYkQfzHY=";
+    rev = "dd933f44f7372e06d82bda6860d8b67ce2834a2b";
+    hash = "sha256-dH/hkFKEYIy14CJIDb2Un2GTeNNLLEKAKojGkS6gtEA=";
   };
 
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-XB3NP8oTiqRO4dV5ROlQp7GaplZPpOqS5plnmCO8Djw=";
+    hash = "sha256-lXzUBSvIwwih+FyAuTZIWfqomCu9bj2pVHydQk7esHY=";
   };
 
   postConfigure = ''
