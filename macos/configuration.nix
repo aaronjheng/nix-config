@@ -360,10 +360,10 @@ in
     kubectl
     (callPackage ./pkg/m1ddc { })
     mediainfo
-    mysql-shell
+    # mysql-shell
     nmap
     nix-update
-    nixd
+    # nixd
     nixfmt
     oath-toolkit
     opencode
@@ -388,7 +388,6 @@ in
     uv
     vault-bin
     viu
-    wire
     xh
     zig
     zig-shell-completions
