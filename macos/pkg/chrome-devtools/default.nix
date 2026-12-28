@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     mkdir -p $out/lib/chrome-devtools
     cp -r out package.json $out/lib/chrome-devtools/
 
-    for bin in chrome-devtools-mcp chrome-devtools; do
+    for bin in chrome-devtools chrome-devtools-mcp; do
       makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
         --add-flags "$out/lib/chrome-devtools/out/Default/gen/src/bin/$bin.js" \
         --set CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS 1
