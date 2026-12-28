@@ -9,11 +9,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "chrome-devtools-mcp";
-  version = "1.15.0";
+  version = "1.17.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${finalAttrs.version}.tgz";
-    hash = "sha256-wffSD85ywWJN6wOBw6wagAm/v0pIAHz7HxorACIJ1uk=";
+    hash = "sha256-wdc528GzNFveQIXM5tke1N5Md8wIDQIBln7tlBvZoAM=";
   };
 
   sourceRoot = "package";
@@ -67,8 +67,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       fill forms, evaluate JavaScript, capture network traces and performance
       data, and emulate devices.
     '';
-    homepage = "https://github.com/ChromeDevTools/chrome-devtools-mcp";
-    changelog = "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v${finalAttrs.version}";
+    homepage = "https://github.com/ChromeDevTools/devtools-frontend/tree/main/for_agents";
+    changelog = "https://github.com/ChromeDevTools/devtools-frontend/blob/main/for_agents/CHANGELOG.md";
     license = lib.licenses.asl20;
     mainProgram = "chrome-devtools-mcp";
     platforms = lib.platforms.unix;
