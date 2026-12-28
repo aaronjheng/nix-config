@@ -6,7 +6,6 @@
   installAgentSkills,
   nodejs,
   versionCheckHook,
-  nix-update-script,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -54,8 +53,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
-
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Chrome DevTools CLI and MCP server for AI agents";
