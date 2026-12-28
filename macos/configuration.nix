@@ -363,7 +363,7 @@ in
     # mysql-shell
     nmap
     nix-update
-    # nixd
+    nixd
     nixfmt
     oath-toolkit
     opencode
