@@ -32,10 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/lib/chrome-devtools
-    # Bundled output + ESM context; skills/ handled by installAgentSkills.
     cp -r out package.json $out/lib/chrome-devtools/
 
-    # Upstream entry points: chrome-devtools-mcp (MCP), chrome-devtools (CLI).
     for bin in chrome-devtools-mcp chrome-devtools; do
       makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
         --add-flags "$out/lib/chrome-devtools/out/Default/gen/src/bin/$bin.js" \
