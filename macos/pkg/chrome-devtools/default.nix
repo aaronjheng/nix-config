@@ -58,7 +58,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Chrome DevTools CLI and MCP server for AI agents";
     homepage = "https://github.com/ChromeDevTools/devtools-frontend/tree/main/for_agents";
     changelog = "https://github.com/ChromeDevTools/devtools-frontend/blob/main/for_agents/CHANGELOG.md";
-    license = lib.licenses.asl20;
+    license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ aaronjheng ];
     mainProgram = "chrome-devtools";
     platforms = lib.platforms.unix;
