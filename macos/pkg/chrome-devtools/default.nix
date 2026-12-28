@@ -38,17 +38,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Upstream entry points: chrome-devtools-mcp (MCP), chrome-devtools (CLI).
     for bin in chrome-devtools-mcp chrome-devtools; do
       makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
-        --add-flags "$out/lib/chrome-devtools/out/Default/gen/src/bin/$bin.js"
+        --add-flags "$out/lib/chrome-devtools/out/Default/gen/src/bin/$bin.js" \
+        --set CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS 1
     done
 
     runHook postInstall
-  '';
-
-  postFixup = ''
-    # Silence the upstream update check (misleading "npm install" hint).
-    for bin in chrome-devtools-mcp chrome-devtools; do
-      wrapProgram $out/bin/$bin --set CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS 1
-    done
   '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
