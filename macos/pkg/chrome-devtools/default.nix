@@ -8,14 +8,14 @@
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "chrome-devtools-cli";
+  pname = "chrome-devtools";
   version = "1.17.0";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
-    url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${finalAttrs.version}.tgz";
-    hash = "sha256-wdc528GzNFveQIXM5tke1N5Md8wIDQIBln7tlBvZoAM=";
+    url = "https://registry.npmjs.org/chrome-devtools/-/chrome-devtools-${finalAttrs.version}.tgz";
+    hash = "sha256-xw3yupg6nLCvWvvk2HbSsMo8YXjkMrgqKfskWKLFTjs=";
   };
 
   sourceRoot = "package";
@@ -30,14 +30,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/lib/chrome-devtools-mcp
+    mkdir -p $out/lib/chrome-devtools
     # Bundled output + ESM context; skills/ handled by installAgentSkills.
-    cp -r out package.json $out/lib/chrome-devtools-mcp/
+    cp -r out package.json $out/lib/chrome-devtools/
 
     # Upstream entry points: chrome-devtools-mcp (MCP), chrome-devtools (CLI).
     for bin in chrome-devtools-mcp chrome-devtools; do
       makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
-        --add-flags "$out/lib/chrome-devtools-mcp/out/Default/gen/src/bin/$bin.js"
+        --add-flags "$out/lib/chrome-devtools/out/Default/gen/src/bin/$bin.js"
     done
 
     runHook postInstall

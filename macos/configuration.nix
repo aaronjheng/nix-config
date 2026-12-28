@@ -329,7 +329,7 @@ in
     btop
     buf
     chezmoi
-    (callPackage ./pkg/chrome-devtools-cli { })
+    (callPackage ./pkg/chrome-devtools { })
     clash-rs
     claude-code
     clipaste
