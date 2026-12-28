@@ -10,6 +10,8 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "chrome-devtools-cli";
   version = "1.17.0";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${finalAttrs.version}.tgz";
@@ -17,9 +19,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   sourceRoot = "package";
-
-  strictDeps = true;
-  __structuredAttrs = true;
 
   nativeBuildInputs = [
     makeWrapper
@@ -32,14 +31,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/lib/chrome-devtools-mcp
-    # out/Default/gen/ (bundled output) + package.json (type:module ESM
-    # context); skills/ is picked up automatically by the installAgentSkills
-    # setup hook.
+    # Bundled output + ESM context; skills/ handled by installAgentSkills.
     cp -r out package.json $out/lib/chrome-devtools-mcp/
 
-    # Both entry points declared in upstream package.json:
-    #   chrome-devtools-mcp: MCP server (stdio)
-    #   chrome-devtools: CLI / daemon
+    # Upstream entry points: chrome-devtools-mcp (MCP), chrome-devtools (CLI).
     for bin in chrome-devtools-mcp chrome-devtools; do
       makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
         --add-flags "$out/lib/chrome-devtools-mcp/out/Default/gen/src/bin/$bin.js"
@@ -49,24 +44,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   postFixup = ''
-    # Silence the upstream update check: it spawns a detached child that
-    # queries the npm registry and writes to ~/.cache, and its only output
-    # for nix users is a misleading "npm install to update" hint. Version
-    # management is handled by this package's updateScript instead.
+    # Silence the upstream update check (misleading "npm install" hint).
     for bin in chrome-devtools-mcp chrome-devtools; do
       wrapProgram $out/bin/$bin --set CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS 1
     done
   '';
 
   meta = {
-    description = "MCP server providing Chrome DevTools features to AI agents";
-    longDescription = ''
-      Official MCP (Model Context Protocol) server maintained by the Chrome
-      DevTools team. It lets AI agents launch a real Chrome instance and
-      interact with web pages through DevTools APIs: take screenshots, click,
-      fill forms, evaluate JavaScript, capture network traces and performance
-      data, and emulate devices.
-    '';
+    description = "Chrome DevTools CLI and MCP server for AI agents";
     homepage = "https://github.com/ChromeDevTools/devtools-frontend/tree/main/for_agents";
     changelog = "https://github.com/ChromeDevTools/devtools-frontend/blob/main/for_agents/CHANGELOG.md";
     license = lib.licenses.asl20;
