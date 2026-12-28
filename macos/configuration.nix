@@ -360,7 +360,12 @@ in
     kubectl
     (callPackage ./pkg/m1ddc { })
     mediainfo
-    # mysql-shell
+    (mysql-shell.override {
+      # nixpkgs 默认编译器 (clang 23) 编不过 protobuf 25.9，降到 llvm 21
+      protobuf = (protobuf_25.override { abseil-cpp = abseil-cpp_202407; }).override {
+        stdenv = pkgs.llvmPackages_21.stdenv;
+      };
+    })
     nmap
     nix-update
     nixd
