@@ -8,7 +8,7 @@
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "chrome-devtools-mcp";
+  pname = "chrome-devtools-cli";
   version = "1.17.0";
 
   src = fetchurl {
@@ -70,7 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://github.com/ChromeDevTools/devtools-frontend/tree/main/for_agents";
     changelog = "https://github.com/ChromeDevTools/devtools-frontend/blob/main/for_agents/CHANGELOG.md";
     license = lib.licenses.asl20;
-    mainProgram = "chrome-devtools-mcp";
+    mainProgram = "chrome-devtools";
     platforms = lib.platforms.unix;
   };
 })
