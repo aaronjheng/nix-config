@@ -14,8 +14,8 @@
   src = fetchFromGitHub {
     owner = "aaronjheng";
     repo = "skl";
-    rev = "a1511a1b8f65b1ec58f33978f06e558547f6eddb";
-    hash = "sha256-Wi3hZ4uTDcsbjDZkg7+lAAWf9NV5JxxvoUI9C22NDK4=";
+    rev = "5f2ff474c6cb23fd71ba3e989924be319b65b899";
+    hash = "sha256-3th+h8KoUVv9YK5T9szJJnhYkilpOxPO4Y6PGqsl1Nw=";
   };
 
   vendorHash = "sha256-uomQ1ydcT57Z0c+ZAIVubUquijbrLL513dF5ur3kE6U=";
@@ -38,7 +38,7 @@
   meta = {
     homepage = "https://github.com/aaronjheng/skl";
     description = "Skill manager for agent skills (vercel/skills replacement)";
-    license = lib.licenses.asl20;
+    license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ aaronjheng ];
     mainProgram = "skl";
   };
