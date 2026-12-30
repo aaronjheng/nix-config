@@ -352,7 +352,6 @@ in
     gopls
     hunk
     imagemagick
-    jujutsu
     just
     just-lsp
     k6
