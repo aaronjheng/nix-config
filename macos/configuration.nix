@@ -381,7 +381,7 @@ in
     (callPackage ./pkg/redis-cli { })
     ruff
     rustup
-    skills
+    (callPackage ./pkg/skl { })
     socat
     swiftlint
     teleport

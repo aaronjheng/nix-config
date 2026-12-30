@@ -65,7 +65,7 @@ update-pi:
 upgrade: update rebuild rebuild-dotfiles update-pi
     brew update
     brew upgrade -y
-    skills update --global -y
+    skl update
 
 [linux]
 upgrade: update rebuild rebuild-dotfiles update-pi
