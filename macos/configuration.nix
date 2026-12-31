@@ -359,17 +359,12 @@ in
     kubectl
     (callPackage ./pkg/m1ddc { })
     mediainfo
-    (mysql-shell.override {
-      protobuf = (protobuf_25.override { abseil-cpp = abseil-cpp_202407; }).override {
-        stdenv = pkgs.llvmPackages_21.stdenv;
-      };
-    })
+    mysql-shell
     nmap
     nix-update
     nixd
     nixfmt
     oath-toolkit
-    opencode
     oxfmt
     oxlint
     (callPackage ./pkg/pi-wrapped { })
