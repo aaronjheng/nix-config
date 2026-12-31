@@ -7,7 +7,14 @@ metadata:
 spec:
   containers:
     - name: nginx
-      image: docker.io/library/nginx:1.30.8
+      image: docker.io/library/nginx:1.30.9
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "100m"
+        limits:
+          memory: "128Mi"
+          cpu: "200m"
       args:
         - nginx
         - -g

@@ -6,8 +6,15 @@ metadata:
   name: etcd
 spec:
   containers:
-    - image: gcr.io/etcd-development/etcd:v3.7.4
+    - image: gcr.io/etcd-development/etcd:v3.7.5
       name: etcd
+      resources:
+        requests:
+          memory: "256Mi"
+          cpu: "250m"
+        limits:
+          memory: "512Mi"
+          cpu: "500m"
       args:
         - "etcd"
         - "--listen-client-urls"

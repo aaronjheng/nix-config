@@ -7,7 +7,14 @@ metadata:
 spec:
   containers:
     - name: opentelemetry-collector
-      image: docker.io/otel/opentelemetry-collector-contrib:0.166.0
+      image: docker.io/otel/opentelemetry-collector-contrib:0.167.0
+      resources:
+        requests:
+          memory: "128Mi"
+          cpu: "100m"
+        limits:
+          memory: "256Mi"
+          cpu: "200m"
       args:
         - "--config"
         - "/etc/otel-collector-config.yaml"

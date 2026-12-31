@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: tidb
-      image: docker.io/pingcap/tidb:v7.5.6
+      image: docker.io/pingcap/tidb:v7.5.8
       args:
         - --store=unistore
         - --path=/data
