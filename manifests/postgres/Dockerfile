@@ -23,5 +23,10 @@ RUN git clone --branch ${PGBIGM_VERSION} --depth 1 https://github.com/pgbigm/pg_
 
 FROM docker.io/library/postgres:18.7
 
-COPY --from=builder /usr/lib/postgresql/18/lib /usr/lib/postgresql/18/lib
-COPY --from=builder /usr/share/postgresql/18/extension /usr/share/postgresql/18/extension
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    postgresql-18-pgvector \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /usr/lib/postgresql/18/lib/pg_bigm.so /usr/lib/postgresql/18/lib/
+COPY --from=builder /usr/share/postgresql/18/extension/pg_bigm.control /usr/share/postgresql/18/extension/
+COPY --from=builder /usr/share/postgresql/18/extension/pg_bigm--*.sql /usr/share/postgresql/18/extension/
