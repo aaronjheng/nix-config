@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: postgres
-      image: localhost/postgres:18.7-extensions
+      image: localhost/postgres:18.7-contrib
       env:
         - name: POSTGRES_USER
           value: "postgres"
