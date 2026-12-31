@@ -67,11 +67,13 @@ upgrade: update rebuild rebuild-dotfiles update-pi
     brew upgrade -y
     skl install
 
-# 显式升级技能：skl update 会改写 skills.lock，跑完后请手动
-#   chezmoi add ~/.agents/skills.yaml ~/.agents/skills.lock
-#   并 commit，否则下次 just upgrade 的 chezmoi apply 会把 lock 覆盖回旧版。
+# 显式升级技能并同步 chezmoi：skl update 会改写 skills.lock，随后把两个
+# 文件重新加入 chezmoi 并 apply，避免下次 just upgrade 时被覆盖回旧版。
+[macos]
 skl-upgrade:
     skl update
+    chezmoi add ~/.agents/skills.yaml ~/.agents/skills.lock
+    chezmoi apply --force ~/.agents/skills.yaml ~/.agents/skills.lock
 
 [linux]
 upgrade: update rebuild rebuild-dotfiles update-pi
