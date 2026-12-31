@@ -69,7 +69,7 @@ upgrade: update rebuild rebuild-dotfiles update-pi
 
 # 独立升级技能（不会自动 chezmoi commit/push，更新后按需自行处理）
 [macos]
-skl-upgrade:
+skills-upgrade:
     skl update
 
 [linux]
