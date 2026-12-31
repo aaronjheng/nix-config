@@ -67,12 +67,14 @@ upgrade: update rebuild rebuild-dotfiles update-pi
     brew upgrade -y
     skl install
 
-# 独立升级技能并同步 chezmoi（不会自动 git commit/push，更新后按需自行处理）
+# 独立升级技能并同步 chezmoi（含 git commit/push）
 [macos]
 skills-upgrade:
     skl update
     chezmoi add ~/.agents/skills.yaml ~/.agents/skills.lock
     chezmoi apply --force ~/.agents/skills.yaml ~/.agents/skills.lock
+    git -C ~/.local/share/chezmoi commit -S -m "sync: skills.yaml and skills.lock"
+    git -C ~/.local/share/chezmoi push --force-with-lease
 
 [linux]
 upgrade: update rebuild rebuild-dotfiles update-pi
