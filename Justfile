@@ -70,6 +70,10 @@ upgrade: update rebuild rebuild-dotfiles update-pi
 [macos]
 skills-upgrade:
     skl update
+    chezmoi add ~/.agents/skills.yaml ~/.agents/skills.lock
+    chezmoi apply --force ~/.agents/skills.yaml ~/.agents/skills.lock
+    git -C ~/.local/share/chezmoi commit -S -m "skills: sync manifest and lock" || true
+    git -C ~/.local/share/chezmoi push
 
 [linux]
 upgrade: update rebuild rebuild-dotfiles update-pi
