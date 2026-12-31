@@ -65,9 +65,12 @@ update-pi:
 upgrade: update rebuild rebuild-dotfiles update-pi
     brew update
     brew upgrade -y
+    skl install
+
+# 独立升级技能（不会自动 chezmoi commit/push，更新后按需自行处理）
+[macos]
+skl-upgrade:
     skl update
-    chezmoi add ~/.agents/skills.yaml ~/.agents/skills.lock
-    chezmoi apply --force ~/.agents/skills.yaml ~/.agents/skills.lock
 
 [linux]
 upgrade: update rebuild rebuild-dotfiles update-pi
