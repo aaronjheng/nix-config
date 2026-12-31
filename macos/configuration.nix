@@ -361,7 +361,6 @@ in
     mediainfo
     mysql-shell
     nmap
-    nix-update
     nixd
     nixfmt
     oath-toolkit
