@@ -67,7 +67,6 @@ upgrade: update rebuild rebuild-dotfiles update-pi
     brew upgrade -y
     skl install
 
-# 独立升级技能
 [macos]
 skills-upgrade:
     skl update
